@@ -103,6 +103,10 @@ const LORELEI: &[(&str, &str)] = &[
         "the Wayland host never frees the elements that left the tree: the app runs empty turns after a frame until they are free",
     ),
 ];
+const TEKSILO: &[(&str, &str)] = &[(
+    "focus",
+    "a text input takes the focus of the window at startup: the app gives the focus to an empty box first",
+)];
 const DIOXUS: &[(&str, &str)] = &[(
     "list",
     "no virtual list: the app renders the rows of the viewport from the scroll offset",
@@ -250,6 +254,16 @@ pub const ALL: &[Framework] = &[
         default: false,
         full: false,
         flags: LORELEI,
+    },
+    Framework {
+        name: "teksilo",
+        app: "teksilo",
+        package: "teksilo",
+        build: "",
+        marks: false,
+        default: true,
+        full: true,
+        flags: TEKSILO,
     },
     Framework {
         name: "tauri",

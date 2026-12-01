@@ -1,0 +1,5 @@
+# Teksilo builds on stable Rust; the other apps take the nightly of the repository. The size
+# build (`just build-min`) needs a nightly and so does not build this app.
+[toolchain]
+channel = "1.100.1"
+profile = "minimal"
