@@ -67,6 +67,7 @@ To keep a run short:
 | egui | eframe 0.37.0 | wgpu |
 | dioxus | dioxus-native 0.8.0-alpha.4 (Blitz) | vello-gpu, wgpu |
 | lorelei | lorelei at `17635c1` (its crates are still named `bough`) | CPU, `wl_shm` buffers |
+| teksilo | teksilo 0.30.0 | wgpu |
 | tauri | Tauri 2.13.0 with SolidJS 1.9.20, as the web-stack reference | WebKitGTK 2.52 |
 
 Editions are other builds of an app:

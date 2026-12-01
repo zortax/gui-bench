@@ -39,7 +39,7 @@ FONTS = ["Libertinus Sans", "DejaVu Sans"]
 # scheme's tone, for text) and a mid tone between them for lines and marks, set so it holds on
 # paper.
 FRAMEWORKS = ["zgui", "gpui-kit", "freya", "vizia", "floem", "iced", "egui", "dioxus", "lorelei",
-              "tauri"]
+              "teksilo", "tauri"]
 HUES = [
     ("#92a2d5", "#4a5a8f", 0.3),   # blue
     ("#f5a191", "#a8542f", 0.3),   # orange
@@ -51,6 +51,8 @@ HUES = [
     ("#ea83a5", "#a63d61", 0.3),   # rose
     # The ninth native framework takes an olive between the yellow and the green of Oldworld.
     ("#c9c886", "#76742a", 0.32),  # olive
+    # The tenth takes a lime between the olive and the green.
+    ("#b3d67f", "#4f7a1e", 0.32),  # lime
     # The web stack is the reference beside the native frameworks: it takes the neutral.
     ("#a9a5b0", "#2c2a30", 0.75),  # neutral
 ]

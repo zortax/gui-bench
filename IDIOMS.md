@@ -78,6 +78,14 @@ Flagged parts carry their name in `run.json`.
 | tauri | switch, menu | – | Written as on the web: a `button role=switch`, and a conditionally rendered absolute box for the menu. |
 | tauri | window | – | No decorations, so the page starts at the top of the window. |
 | tauri | renderer | `renderer` | The app sets `WEBKIT_DISABLE_DMABUF_RENDERER=1` unless the environment sets it. With the DMA-BUF renderer, WebKitGTK on Wayland with the NVIDIA driver presents 60 frames per second on a 144 Hz output; turning it off there is common practice for Tauri apps. This host is that worst case for Tauri: other platforms need no such switch. |
+| teksilo | focus | `focus` | At 0.30.0 a `TextInput` gives itself as the initial focus of any window that holds it, so the search input would have the focus at startup and its caret would blink while the app is idle. The root of the app gives another target first: an empty, focusable box of no size. Teksilo fixed this in commit `1e4dc9b`, after 0.30.0: the box and the flag go with the first release that has it. |
+| teksilo | page switch | – | `Switcher`, the part for one page of several, keeps every page it has shown. The content is a widget bound to the page at the rebuild level instead: a switch drops the widgets of the old page and builds the new one, as in the other apps. |
+| teksilo | orders | – | `Repeater`, the list of real children over a `ListModel`. A filter, a search or a sort reconciles the model by order number; the `Repeater` then builds every shown row again. |
+| teksilo | chart | – | Boxes, as in every app, so the elements match the spec. The `teksilo-charts` crate would paint all bars in one widget. |
+| teksilo | control sizes | – | The controls keep the sizes of the Int UI theme: the switches are about 28x16 in place of 40x22, the segmented control is lower than its track of the spec, and the menu is a `MenuList` with Int UI rows. |
+| teksilo | colors, font | – | The Int UI light theme with `PRIMARY` as its accent. The text is Inter, the font Teksilo bundles and its themes use. |
+| teksilo | window | – | `DecorationsMode::CustomChrome` without a title bar, so the content starts at the top of the window. |
+| teksilo | toolchain | – | Stable Rust (`apps/teksilo/rust-toolchain.toml`), so `just build-min`, which needs a nightly, makes no size build of it. |
 | zgui | – | – | None. |
 
 ## Known defects that the apps do not work around
@@ -88,6 +96,10 @@ Flagged parts carry their name in `run.json`.
   panic while the window resizes, with an EGL out-of-memory error on the
   buffer swap (`anyrender_skia` 0.13.1, `vizia_winit` 0.4.0), mostly at the
   smallest size. The resize measurements of such a cell fail.
+- **Teksilo:** looping animations, the frame tick and the eased wheel scroll run
+  at 60 Hz at any refresh rate. That is the framework's design, not a defect,
+  but at 144 Hz the spinner and the wheel scroll miss refreshes and their
+  steps repeat at 60 Hz.
 - **Tauri:** WebKit caps the height of an element at 33,554,432 px, so of
   1,000,000 rows of 52 px only the first 645,000 can be reached.
 - **Vizia:** the first frame of the window is empty; the content follows in a
