@@ -107,6 +107,16 @@ const DIOXUS: &[(&str, &str)] = &[(
     "list",
     "no virtual list: the app renders the rows of the viewport from the scroll offset",
 )];
+const SLINT: &[(&str, &str)] = &[
+    (
+        "switch",
+        "no switch in standard widget set: the app builds the toggles from rectangles",
+    ),
+    (
+        "menu",
+        "no positioned popover menu: the app places a box of items at the spot under the button",
+    ),
+];
 
 /// Every known framework and edition.
 pub const ALL: &[Framework] = &[
@@ -240,6 +250,26 @@ pub const ALL: &[Framework] = &[
         default: false,
         full: true,
         flags: DIOXUS,
+    },
+    Framework {
+        name: "slint",
+        app: "slint",
+        package: "slint",
+        build: "",
+        marks: false,
+        default: true,
+        full: true,
+        flags: SLINT,
+    },
+    Framework {
+        name: "slint-skia",
+        app: "slint",
+        package: "slint",
+        build: "skia",
+        marks: false,
+        default: false,
+        full: true,
+        flags: SLINT,
     },
     Framework {
         name: "lorelei",

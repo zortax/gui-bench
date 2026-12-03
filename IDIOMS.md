@@ -61,6 +61,11 @@ Flagged parts carry their name in `run.json`.
 | dioxus | switch, menu | – | Written as on the web: a `button role=switch`, and a conditionally rendered absolute box for the menu. |
 | dioxus | placeholder | – | Blitz does not paint `placeholder`. A span over the input shows it. |
 | dioxus | root height | – | At 0.8.0-alpha.4 `height: 100%` on `html`, `body` and `#main` no longer gives the root the window height. The root takes `100vh`. |
+| slint | switch | `switch` | `std-widgets` has no switch widget. The live and compare toggles are `Rectangle` tracks with a moving knob and `TouchArea`. |
+| slint | menu | `menu` | `std-widgets` has no anchored popover menu. The export menu is a `Rectangle` overlay placed at `(1100, 54)` under the button. |
+| slint | checkbox | – | Built from styled `Rectangle` boxes and `TouchArea` to match the spec's 18x18 checkbox geometry and colors. |
+| slint | window | – | `no-frame: true` disables client-side decorations so the window content starts at `(0, 0)` of the 1280x800 surface. |
+| slint | orders card | – | The outer orders card omits `clip: true` and `drop-shadow-*` so 1,000+ row heights (52,044 px+) do not exceed GPU offscreen texture size limits. |
 | lorelei | switch, checkbox | `switch` | Lorelei has no component library. A switch is a track with a knob, a checkbox a box with a mark, each a row of boxes with a click route. |
 | lorelei | menu | `menu` | Lorelei has no menu or popover. The menu is a box of items at an absolute spot under the button, the last child of the window. |
 | lorelei | spinner, live timer | `spinner` | The application surface (`bough::prelude`) has no timer, no rotation and no repeating animation. The app takes the frame callback of the host (`Run::linked`): while live is on, every refresh runs one turn that sets the tick and the angle from the time. The square is an inline SVG that the scene-level `svg_image` turns. |

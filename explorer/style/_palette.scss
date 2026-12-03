@@ -18,10 +18,12 @@
   --fw-6e-mark: #7f70a6; --fw-6e-soft: #988cbd; --fw-6e-ink: #544971;
   --fw-7-mark: #d66e91; --fw-7-soft: #ea83a5; --fw-7-ink: #a63d61;
   --fw-7e-mark: #bc5377; --fw-7e-soft: #d66e91; --fw-7e-ink: #7b3650;
-  --fw-8-mark: #aead69; --fw-8-soft: #c9c886; --fw-8-ink: #76742a;
-  --fw-8e-mark: #8f8e46; --fw-8e-soft: #b0af6a; --fw-8e-ink: #5c5a2c;
-  --fw-9-mark: #4a4750; --fw-9-soft: #a9a5b0; --fw-9-ink: #2c2a30;
-  --fw-9e-mark: #2c2a30; --fw-9e-soft: #8b8693; --fw-9e-ink: #1c1a20;
+  --fw-8-mark: #69a590; --fw-8-soft: #84bfa9; --fw-8-ink: #2f6e5a;
+  --fw-8e-mark: #498772; --fw-8e-soft: #6ba791; --fw-8e-ink: #2e564b;
+  --fw-9-mark: #aead69; --fw-9-soft: #c9c886; --fw-9-ink: #76742a;
+  --fw-9e-mark: #8f8e46; --fw-9e-soft: #b0af6a; --fw-9e-ink: #5c5a2c;
+  --fw-10-mark: #4a4750; --fw-10-soft: #a9a5b0; --fw-10-ink: #2c2a30;
+  --fw-10e-mark: #2c2a30; --fw-10e-soft: #8b8693; --fw-10e-ink: #1c1a20;
 }
 @mixin palette-dark {
   --fw-0-mark: #92a2d5; --fw-0-soft: #51586f; --fw-0-ink: #9fadda;
@@ -40,8 +42,10 @@
   --fw-6e-mark: #9083b6; --fw-6e-soft: #564f69; --fw-6e-ink: #9d91c2;
   --fw-7-mark: #ea83a5; --fw-7-soft: #784a5a; --fw-7-ink: #ed92b0;
   --fw-7e-mark: #cd6688; --fw-7e-soft: #744052; --fw-7e-ink: #db7496;
-  --fw-8-mark: #c9c886; --fw-8-soft: #69694c; --fw-8-ink: #cfcf95;
-  --fw-8e-mark: #a6a55f; --fw-8e-soft: #60603d; --fw-8e-ink: #b1b072;
-  --fw-9-mark: #d4d2d8; --fw-9-soft: #5a5860; --fw-9-ink: #e4e2e8;
-  --fw-9e-mark: #b4b1ba; --fw-9e-soft: #4a4850; --fw-9e-ink: #c9c7cd;
+  --fw-8-mark: #84bfa9; --fw-8-soft: #49665c; --fw-8-ink: #94c7b4;
+  --fw-8e-mark: #649f89; --fw-8e-soft: #415e54; --fw-8e-ink: #74af99;
+  --fw-9-mark: #c9c886; --fw-9-soft: #69694c; --fw-9-ink: #cfcf95;
+  --fw-9e-mark: #a6a55f; --fw-9e-soft: #60603d; --fw-9e-ink: #b1b072;
+  --fw-10-mark: #d4d2d8; --fw-10-soft: #5a5860; --fw-10-ink: #e4e2e8;
+  --fw-10e-mark: #b4b1ba; --fw-10e-soft: #4a4850; --fw-10e-ink: #c9c7cd;
 }
