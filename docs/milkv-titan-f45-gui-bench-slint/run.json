@@ -1,0 +1,988 @@
+{
+  "accessibility": false,
+  "builds": {
+    "slint": {
+      "app": "slint",
+      "binary_bytes": 24505616,
+      "flags": [
+        {
+          "note": "no switch in standard widget set: the app builds the toggles from rectangles",
+          "part": "switch"
+        },
+        {
+          "note": "no positioned popover menu: the app places a box of items at the spot under the button",
+          "part": "menu"
+        }
+      ],
+      "min_binary_bytes": null
+    },
+    "slint-skia": {
+      "app": "slint",
+      "binary_bytes": 34289448,
+      "flags": [
+        {
+          "note": "no switch in standard widget set: the app builds the toggles from rectangles",
+          "part": "switch"
+        },
+        {
+          "note": "no positioned popover menu: the app places a box of items at the spot under the button",
+          "part": "menu"
+        }
+      ],
+      "min_binary_bytes": null
+    }
+  },
+  "cells": [
+    {
+      "args": [
+        "--scenario",
+        "app",
+        "--rows",
+        "30"
+      ],
+      "cell": {
+        "elements": 558,
+        "framework": "slint",
+        "hz": 144.0,
+        "part": "full",
+        "rows": 30,
+        "scenario": "app"
+      },
+      "dir": "app/slint/144hz/30",
+      "done": [
+        "startup",
+        "layout",
+        "idle",
+        "hover-nav",
+        "hover-row",
+        "click-compare",
+        "click-filter",
+        "click-sort",
+        "click-menu",
+        "menu-shot",
+        "key-search",
+        "scroll-wheel",
+        "resize",
+        "live",
+        "page-messages",
+        "to-messages",
+        "page-overview",
+        "key-type",
+        "resize-messages"
+      ],
+      "errors": [],
+      "missed_refreshes": true,
+      "over_budget": false,
+      "skipped": [
+        [
+          "scroll",
+          "the rows are shorter than the scroll"
+        ],
+        [
+          "scroll-fling",
+          "the rows are shorter than the scroll"
+        ]
+      ],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "app",
+        "--rows",
+        "30"
+      ],
+      "cell": {
+        "elements": 558,
+        "framework": "slint",
+        "hz": 60.0,
+        "part": "pacing",
+        "rows": 30,
+        "scenario": "app"
+      },
+      "dir": "app/slint/60hz/30",
+      "done": [
+        "startup",
+        "layout",
+        "scroll-wheel",
+        "resize",
+        "live"
+      ],
+      "errors": [],
+      "missed_refreshes": false,
+      "over_budget": false,
+      "skipped": [
+        [
+          "scroll",
+          "the rows are shorter than the scroll"
+        ],
+        [
+          "scroll-fling",
+          "the rows are shorter than the scroll"
+        ]
+      ],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "app",
+        "--rows",
+        "300"
+      ],
+      "cell": {
+        "elements": 3528,
+        "framework": "slint",
+        "hz": 144.0,
+        "part": "full",
+        "rows": 300,
+        "scenario": "app"
+      },
+      "dir": "app/slint/144hz/300",
+      "done": [
+        "startup",
+        "layout",
+        "idle",
+        "hover-nav",
+        "hover-row",
+        "click-compare",
+        "click-filter",
+        "click-sort",
+        "click-menu",
+        "menu-shot",
+        "key-search",
+        "scroll",
+        "scroll-wheel",
+        "scroll-fling",
+        "resize",
+        "live",
+        "page-messages",
+        "to-messages",
+        "page-overview"
+      ],
+      "errors": [
+        [
+          "key-type",
+          "no matching window"
+        ],
+        [
+          "resize-messages",
+          "timed out"
+        ]
+      ],
+      "missed_refreshes": true,
+      "over_budget": true,
+      "skipped": [],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "app",
+        "--rows",
+        "300"
+      ],
+      "cell": {
+        "elements": 3528,
+        "framework": "slint",
+        "hz": 60.0,
+        "part": "pacing",
+        "rows": 300,
+        "scenario": "app"
+      },
+      "dir": "app/slint/60hz/300",
+      "done": [
+        "startup",
+        "layout",
+        "scroll",
+        "scroll-wheel",
+        "scroll-fling",
+        "resize",
+        "live"
+      ],
+      "errors": [],
+      "missed_refreshes": false,
+      "over_budget": false,
+      "skipped": [],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "app",
+        "--rows",
+        "1000"
+      ],
+      "cell": {
+        "elements": 11228,
+        "framework": "slint",
+        "hz": 144.0,
+        "part": "full",
+        "rows": 1000,
+        "scenario": "app"
+      },
+      "dir": "app/slint/144hz/1000",
+      "done": [
+        "startup",
+        "layout",
+        "idle",
+        "hover-nav",
+        "hover-row",
+        "click-compare",
+        "click-filter",
+        "click-sort",
+        "click-menu",
+        "menu-shot",
+        "key-search",
+        "scroll",
+        "scroll-wheel",
+        "scroll-fling",
+        "resize",
+        "live",
+        "page-messages",
+        "to-messages",
+        "page-overview",
+        "key-type",
+        "resize-messages"
+      ],
+      "errors": [],
+      "missed_refreshes": true,
+      "over_budget": false,
+      "skipped": [],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "app",
+        "--rows",
+        "1000"
+      ],
+      "cell": {
+        "elements": 11228,
+        "framework": "slint",
+        "hz": 60.0,
+        "part": "pacing",
+        "rows": 1000,
+        "scenario": "app"
+      },
+      "dir": "app/slint/60hz/1000",
+      "done": [
+        "startup",
+        "layout",
+        "scroll",
+        "scroll-wheel",
+        "scroll-fling",
+        "resize",
+        "live"
+      ],
+      "errors": [],
+      "missed_refreshes": true,
+      "over_budget": false,
+      "skipped": [],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "app",
+        "--rows",
+        "3000"
+      ],
+      "cell": {
+        "elements": 33228,
+        "framework": "slint",
+        "hz": 144.0,
+        "part": "full",
+        "rows": 3000,
+        "scenario": "app"
+      },
+      "dir": "app/slint/144hz/3000",
+      "done": [
+        "startup",
+        "layout",
+        "idle",
+        "hover-nav",
+        "hover-row",
+        "click-compare",
+        "click-filter",
+        "click-sort",
+        "click-menu",
+        "menu-shot",
+        "key-search",
+        "scroll",
+        "scroll-wheel",
+        "scroll-fling",
+        "resize",
+        "live",
+        "page-messages",
+        "to-messages",
+        "page-overview",
+        "key-type",
+        "resize-messages"
+      ],
+      "errors": [],
+      "missed_refreshes": true,
+      "over_budget": false,
+      "skipped": [],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "app",
+        "--rows",
+        "3000"
+      ],
+      "cell": {
+        "elements": 33228,
+        "framework": "slint",
+        "hz": 60.0,
+        "part": "pacing",
+        "rows": 3000,
+        "scenario": "app"
+      },
+      "dir": "app/slint/60hz/3000",
+      "done": [
+        "startup",
+        "layout",
+        "scroll",
+        "scroll-wheel",
+        "scroll-fling",
+        "resize",
+        "live"
+      ],
+      "errors": [],
+      "missed_refreshes": true,
+      "over_budget": false,
+      "skipped": [],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "app",
+        "--rows",
+        "30"
+      ],
+      "cell": {
+        "elements": 558,
+        "framework": "slint-skia",
+        "hz": 144.0,
+        "part": "full",
+        "rows": 30,
+        "scenario": "app"
+      },
+      "dir": "app/slint-skia/144hz/30",
+      "done": [
+        "startup",
+        "layout",
+        "idle",
+        "hover-nav",
+        "hover-row",
+        "click-compare",
+        "click-filter",
+        "click-sort",
+        "click-menu",
+        "menu-shot",
+        "key-search",
+        "scroll-wheel",
+        "resize",
+        "live",
+        "page-messages",
+        "to-messages",
+        "page-overview",
+        "key-type",
+        "resize-messages"
+      ],
+      "errors": [],
+      "missed_refreshes": true,
+      "over_budget": false,
+      "skipped": [
+        [
+          "scroll",
+          "the rows are shorter than the scroll"
+        ],
+        [
+          "scroll-fling",
+          "the rows are shorter than the scroll"
+        ]
+      ],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "app",
+        "--rows",
+        "30"
+      ],
+      "cell": {
+        "elements": 558,
+        "framework": "slint-skia",
+        "hz": 60.0,
+        "part": "pacing",
+        "rows": 30,
+        "scenario": "app"
+      },
+      "dir": "app/slint-skia/60hz/30",
+      "done": [
+        "startup",
+        "layout",
+        "scroll-wheel",
+        "resize",
+        "live"
+      ],
+      "errors": [],
+      "missed_refreshes": false,
+      "over_budget": false,
+      "skipped": [
+        [
+          "scroll",
+          "the rows are shorter than the scroll"
+        ],
+        [
+          "scroll-fling",
+          "the rows are shorter than the scroll"
+        ]
+      ],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "app",
+        "--rows",
+        "300"
+      ],
+      "cell": {
+        "elements": 3528,
+        "framework": "slint-skia",
+        "hz": 144.0,
+        "part": "full",
+        "rows": 300,
+        "scenario": "app"
+      },
+      "dir": "app/slint-skia/144hz/300",
+      "done": [
+        "startup",
+        "layout",
+        "idle",
+        "hover-nav",
+        "hover-row",
+        "click-compare",
+        "click-filter",
+        "click-sort",
+        "click-menu",
+        "menu-shot",
+        "key-search",
+        "scroll",
+        "scroll-wheel",
+        "scroll-fling",
+        "resize",
+        "live",
+        "page-messages",
+        "to-messages",
+        "page-overview",
+        "key-type",
+        "resize-messages"
+      ],
+      "errors": [],
+      "missed_refreshes": true,
+      "over_budget": false,
+      "skipped": [],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "app",
+        "--rows",
+        "300"
+      ],
+      "cell": {
+        "elements": 3528,
+        "framework": "slint-skia",
+        "hz": 60.0,
+        "part": "pacing",
+        "rows": 300,
+        "scenario": "app"
+      },
+      "dir": "app/slint-skia/60hz/300",
+      "done": [
+        "startup",
+        "layout",
+        "scroll",
+        "scroll-wheel",
+        "scroll-fling",
+        "resize",
+        "live"
+      ],
+      "errors": [],
+      "missed_refreshes": true,
+      "over_budget": false,
+      "skipped": [],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "app",
+        "--rows",
+        "1000"
+      ],
+      "cell": {
+        "elements": 11228,
+        "framework": "slint-skia",
+        "hz": 144.0,
+        "part": "full",
+        "rows": 1000,
+        "scenario": "app"
+      },
+      "dir": "app/slint-skia/144hz/1000",
+      "done": [
+        "startup",
+        "layout",
+        "idle",
+        "hover-nav",
+        "hover-row",
+        "click-compare",
+        "click-filter",
+        "click-sort",
+        "click-menu",
+        "menu-shot",
+        "key-search",
+        "scroll",
+        "scroll-wheel",
+        "scroll-fling",
+        "resize",
+        "live",
+        "page-messages",
+        "to-messages",
+        "page-overview",
+        "key-type",
+        "resize-messages"
+      ],
+      "errors": [],
+      "missed_refreshes": true,
+      "over_budget": false,
+      "skipped": [],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "app",
+        "--rows",
+        "1000"
+      ],
+      "cell": {
+        "elements": 11228,
+        "framework": "slint-skia",
+        "hz": 60.0,
+        "part": "pacing",
+        "rows": 1000,
+        "scenario": "app"
+      },
+      "dir": "app/slint-skia/60hz/1000",
+      "done": [
+        "startup",
+        "layout",
+        "scroll",
+        "scroll-wheel",
+        "scroll-fling",
+        "resize",
+        "live"
+      ],
+      "errors": [],
+      "missed_refreshes": true,
+      "over_budget": false,
+      "skipped": [],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "app",
+        "--rows",
+        "3000"
+      ],
+      "cell": {
+        "elements": 33228,
+        "framework": "slint-skia",
+        "hz": 144.0,
+        "part": "full",
+        "rows": 3000,
+        "scenario": "app"
+      },
+      "dir": "app/slint-skia/144hz/3000",
+      "done": [
+        "startup",
+        "layout",
+        "idle",
+        "hover-nav",
+        "hover-row",
+        "click-compare",
+        "click-filter",
+        "click-sort",
+        "click-menu",
+        "menu-shot",
+        "key-search",
+        "scroll",
+        "scroll-wheel",
+        "scroll-fling",
+        "resize",
+        "live",
+        "page-messages",
+        "to-messages",
+        "page-overview",
+        "key-type",
+        "resize-messages"
+      ],
+      "errors": [],
+      "missed_refreshes": true,
+      "over_budget": false,
+      "skipped": [],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "app",
+        "--rows",
+        "3000"
+      ],
+      "cell": {
+        "elements": 33228,
+        "framework": "slint-skia",
+        "hz": 60.0,
+        "part": "pacing",
+        "rows": 3000,
+        "scenario": "app"
+      },
+      "dir": "app/slint-skia/60hz/3000",
+      "done": [
+        "startup",
+        "layout",
+        "scroll",
+        "scroll-wheel",
+        "scroll-fling",
+        "resize",
+        "live"
+      ],
+      "errors": [],
+      "missed_refreshes": true,
+      "over_budget": false,
+      "skipped": [],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "list",
+        "--rows",
+        "10000"
+      ],
+      "cell": {
+        "elements": null,
+        "framework": "slint",
+        "hz": 144.0,
+        "part": "full",
+        "rows": 10000,
+        "scenario": "list"
+      },
+      "dir": "list/slint/144hz/10000",
+      "done": [
+        "startup",
+        "layout",
+        "idle",
+        "hover-row",
+        "click-sort",
+        "scroll",
+        "scroll-wheel",
+        "scroll-fling"
+      ],
+      "errors": [],
+      "missed_refreshes": false,
+      "over_budget": false,
+      "skipped": [],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "list",
+        "--rows",
+        "1000000"
+      ],
+      "cell": {
+        "elements": null,
+        "framework": "slint",
+        "hz": 144.0,
+        "part": "full",
+        "rows": 1000000,
+        "scenario": "list"
+      },
+      "dir": "list/slint/144hz/1000000",
+      "done": [
+        "startup",
+        "layout",
+        "idle",
+        "hover-row",
+        "click-sort"
+      ],
+      "errors": [],
+      "missed_refreshes": false,
+      "over_budget": true,
+      "skipped": [
+        [
+          "scroll",
+          "a response before took over a second or never came"
+        ],
+        [
+          "scroll-wheel",
+          "a response before took over a second or never came"
+        ],
+        [
+          "scroll-fling",
+          "a response before took over a second or never came"
+        ]
+      ],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "list",
+        "--rows",
+        "10000"
+      ],
+      "cell": {
+        "elements": null,
+        "framework": "slint-skia",
+        "hz": 144.0,
+        "part": "full",
+        "rows": 10000,
+        "scenario": "list"
+      },
+      "dir": "list/slint-skia/144hz/10000",
+      "done": [
+        "startup",
+        "layout",
+        "idle",
+        "hover-row",
+        "click-sort",
+        "scroll",
+        "scroll-wheel",
+        "scroll-fling"
+      ],
+      "errors": [],
+      "missed_refreshes": true,
+      "over_budget": false,
+      "skipped": [],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "list",
+        "--rows",
+        "10000"
+      ],
+      "cell": {
+        "elements": null,
+        "framework": "slint-skia",
+        "hz": 60.0,
+        "part": "pacing",
+        "rows": 10000,
+        "scenario": "list"
+      },
+      "dir": "list/slint-skia/60hz/10000",
+      "done": [
+        "startup",
+        "layout",
+        "scroll",
+        "scroll-wheel",
+        "scroll-fling"
+      ],
+      "errors": [],
+      "missed_refreshes": false,
+      "over_budget": false,
+      "skipped": [],
+      "stopped": null
+    },
+    {
+      "args": [
+        "--scenario",
+        "list",
+        "--rows",
+        "1000000"
+      ],
+      "cell": {
+        "elements": null,
+        "framework": "slint-skia",
+        "hz": 144.0,
+        "part": "full",
+        "rows": 1000000,
+        "scenario": "list"
+      },
+      "dir": "list/slint-skia/144hz/1000000",
+      "done": [
+        "startup",
+        "layout",
+        "idle",
+        "hover-row",
+        "click-sort"
+      ],
+      "errors": [],
+      "missed_refreshes": false,
+      "over_budget": true,
+      "skipped": [
+        [
+          "scroll",
+          "a response before took over a second or never came"
+        ],
+        [
+          "scroll-wheel",
+          "a response before took over a second or never came"
+        ],
+        [
+          "scroll-fling",
+          "a response before took over a second or never came"
+        ]
+      ],
+      "stopped": null
+    }
+  ],
+  "effort": {
+    "hover_repeats": 10,
+    "iterations": 5,
+    "launches": 5,
+    "op_repeats": 6,
+    "retries": 2
+  },
+  "elements": {
+    "chrome": 228,
+    "per_row": 11
+  },
+  "format": 3,
+  "framework_versions": {
+    "slint": {
+      "crate": "slint",
+      "source": "crates.io",
+      "version": "1.19.1"
+    },
+    "slint-skia": {
+      "crate": "slint",
+      "source": "crates.io",
+      "version": "1.19.1"
+    }
+  },
+  "frameworks": [
+    "slint",
+    "slint-skia"
+  ],
+  "history": [
+    {
+      "accessibility": false,
+      "effort": {
+        "hover_repeats": 10,
+        "iterations": 5,
+        "launches": 5,
+        "op_repeats": 6,
+        "retries": 2
+      },
+      "frameworks": [
+        "slint",
+        "slint-skia"
+      ],
+      "revisions": {
+        "fakeland": null,
+        "gui-bench": "bc21837",
+        "iceblink": null,
+        "zgui": null,
+        "zgui-compositor": null
+      },
+      "scenarios": [
+        "app"
+      ],
+      "started_unix": 1796408182
+    },
+    {
+      "accessibility": false,
+      "effort": {
+        "hover_repeats": 10,
+        "iterations": 5,
+        "launches": 5,
+        "op_repeats": 6,
+        "retries": 2
+      },
+      "frameworks": [
+        "slint",
+        "slint-skia"
+      ],
+      "revisions": {
+        "fakeland": null,
+        "gui-bench": "bc21837",
+        "iceblink": null,
+        "zgui": null,
+        "zgui-compositor": null
+      },
+      "scenarios": [
+        "app"
+      ],
+      "started_unix": 1796408716
+    },
+    {
+      "accessibility": false,
+      "effort": {
+        "hover_repeats": 10,
+        "iterations": 5,
+        "launches": 5,
+        "op_repeats": 6,
+        "retries": 2
+      },
+      "frameworks": [
+        "slint",
+        "slint-skia"
+      ],
+      "revisions": {
+        "fakeland": null,
+        "gui-bench": "bc21837",
+        "iceblink": null,
+        "zgui": null,
+        "zgui-compositor": null
+      },
+      "scenarios": [
+        "list"
+      ],
+      "started_unix": 1796411678
+    }
+  ],
+  "hz": {
+    "main": 144.0,
+    "slow": 60.0
+  },
+  "output": {
+    "height": 800,
+    "width": 1280
+  },
+  "revisions": {
+    "fakeland": null,
+    "gui-bench": "bc21837",
+    "iceblink": null,
+    "zgui": null,
+    "zgui-compositor": null
+  },
+  "scenarios": [
+    "app",
+    "list"
+  ],
+  "scroll": {
+    "fling_velocity": 8000.0,
+    "glide_velocity": 800.0,
+    "seconds": 1.0,
+    "wheel_velocity": 200.0
+  },
+  "started_unix": 1796408182
+}

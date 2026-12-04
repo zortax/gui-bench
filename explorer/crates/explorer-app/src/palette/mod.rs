@@ -5,21 +5,23 @@
 //! and theme; this module names the slot.
 
 /// The frameworks in plot order. Their index picks the hue.
-pub const FRAMEWORKS: [&str; 10] = [
-    "zgui", "gpui-kit", "freya", "vizia", "floem", "iced", "egui", "dioxus", "lorelei", "tauri",
+pub const FRAMEWORKS: [&str; 11] = [
+    "zgui", "gpui-kit", "freya", "vizia", "floem", "iced", "egui", "dioxus", "slint", "lorelei",
+    "tauri",
 ];
 /// Editions and their framework.
-pub const EDITIONS: [(&str, &str); 6] = [
+pub const EDITIONS: [(&str, &str); 7] = [
     ("zgui-compositor", "zgui"),
     ("gpui-kit-tuned", "gpui-kit"),
     ("gpui-kit-fast", "gpui-kit"),
     ("iced-tuned", "iced"),
     ("freya-056a5b4", "freya"),
     ("dioxus-skia", "dioxus"),
+    ("slint-skia", "slint"),
 ];
 /// The number of hues. The slot after them is the neutral of `tauri`, the web stack beside the
 /// native frameworks; a framework the list does not know takes one of the hues.
-const HUES: usize = 9;
+const HUES: usize = 10;
 
 /// Returns the framework of an edition, or the name itself.
 pub fn base(framework: &str) -> &str {

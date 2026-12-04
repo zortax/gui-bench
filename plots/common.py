@@ -38,8 +38,8 @@ FONTS = ["Libertinus Sans", "DejaVu Sans"]
 # selects. Each hue has a pastel (the dark scheme's tone, for bands and fills), an ink (the light
 # scheme's tone, for text) and a mid tone between them for lines and marks, set so it holds on
 # paper.
-FRAMEWORKS = ["zgui", "gpui-kit", "freya", "vizia", "floem", "iced", "egui", "dioxus", "lorelei",
-              "tauri"]
+FRAMEWORKS = ["zgui", "gpui-kit", "freya", "vizia", "floem", "iced", "egui", "dioxus", "slint",
+              "lorelei", "tauri"]
 HUES = [
     ("#92a2d5", "#4a5a8f", 0.3),   # blue
     ("#f5a191", "#a8542f", 0.3),   # orange
@@ -49,7 +49,8 @@ HUES = [
     ("#85b5ba", "#3d7076", 0.32),  # cyan
     ("#aca1cf", "#6a5a94", 0.3),   # purple
     ("#ea83a5", "#a63d61", 0.3),   # rose
-    # The ninth native framework takes an olive between the yellow and the green of Oldworld.
+    ("#84bfa9", "#2f6e5a", 0.32),  # teal
+    # The tenth native framework takes an olive between the yellow and the green of Oldworld.
     ("#c9c886", "#76742a", 0.32),  # olive
     # The web stack is the reference beside the native frameworks: it takes the neutral.
     ("#a9a5b0", "#2c2a30", 0.75),  # neutral
@@ -70,7 +71,7 @@ INKS = [i for _, i, _ in HUES]
 # deeper, and sorts right after it.
 EDITIONS = {"zgui-orig": "zgui", "zgui-compositor": "zgui", "gpui-kit-tuned": "gpui-kit",
             "gpui-kit-fast": "gpui-kit", "iced-tuned": "iced", "freya-056a5b4": "freya",
-            "dioxus-skia": "dioxus"}
+            "dioxus-skia": "dioxus", "slint-skia": "slint"}
 MIB = 1024.0 * 1024.0
 # The frame budgets in milliseconds: one refresh at 144 Hz and at 60 Hz.
 BUDGETS = [(144, 1000.0 / 144.0), (60, 1000.0 / 60.0)]
@@ -417,8 +418,7 @@ def style(ax, title=None, ylabel=None, xlabel=None, grid="y", note=None):
     ax.spines["bottom"].set_color(RULE)
     if grid == "x":
         ax.spines["bottom"].set_visible(False)
-    ax.yaxis.set_major_formatter(FuncFormatter(thousands)) if grid == "y" else \
-        ax.xaxis.set_major_formatter(FuncFormatter(thousands))
+    ax.yaxis.set_major_formatter(FuncFormatter(thousands)) if grid == "y" else         ax.xaxis.set_major_formatter(FuncFormatter(thousands))
 
 
 def hstyle(ax, title=None, xlabel=None, note=None):

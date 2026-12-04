@@ -1,0 +1,1032 @@
+import { LineEdit, ListView } from "std-widgets.slint";
+
+export struct KpiItem {
+    label: string,
+    value: string,
+    delta: string,
+    up: bool,
+    b0: length, b1: length, b2: length, b3: length,
+    b4: length, b5: length, b6: length, b7: length,
+    b8: length, b9: length, b10: length, b11: length,
+}
+
+export struct ChartBar {
+    height: length,
+    prev-height: length,
+}
+
+export struct OrderItem {
+    number-text: string,
+    customer: string,
+    initials: string,
+    avatar-color: color,
+    status-label: string,
+    status-bg: color,
+    status-fg: color,
+    progress: float,
+    amount: string,
+}
+
+export struct MessageItem {
+    author: string,
+    initials: string,
+    avatar-color: color,
+    time: string,
+    body: string,
+}
+
+component SwitchToggle inherits Rectangle {
+    in-out property <bool> checked: false;
+    callback toggled();
+
+    width: 40px;
+    height: 22px;
+    border-radius: 11px;
+    background: root.checked ? #4f46e5 : #d1d5db;
+
+    Rectangle {
+        x: root.checked ? 20px : 2px;
+        y: 2px;
+        width: 18px;
+        height: 18px;
+        border-radius: 9px;
+        background: #ffffff;
+        drop-shadow-offset-x: 0px;
+        drop-shadow-offset-y: 1px;
+        drop-shadow-blur: 3px;
+        drop-shadow-color: #11182740;
+    }
+
+    TouchArea {
+        clicked => {
+            root.checked = !root.checked;
+            root.toggled();
+        }
+    }
+}
+
+component OrderRow inherits Rectangle {
+    in property <OrderItem> item;
+    in property <bool> show-border: true;
+
+    height: 52px;
+    background: ta.has-hover ? #eef2ff : #ffffff;
+
+    ta := TouchArea {}
+
+    if root.show-border: Rectangle {
+        x: 0px;
+        y: parent.height - 1px;
+        width: parent.width;
+        height: 1px;
+        background: #f3f4f6;
+    }
+
+    Text {
+        x: 24px;
+        y: 0px;
+        height: parent.height;
+        vertical-alignment: center;
+        text: root.item.number-text;
+        color: #6b7280;
+        font-size: 14px;
+    }
+
+    Rectangle {
+        x: 140px;
+        y: (parent.height - 28px) / 2;
+        width: 28px;
+        height: 28px;
+        border-radius: 14px;
+        background: root.item.avatar-color;
+
+        Text {
+            text: root.item.initials;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 600;
+            horizontal-alignment: center;
+            vertical-alignment: center;
+        }
+    }
+
+    Text {
+        x: 180px;
+        y: 0px;
+        height: parent.height;
+        vertical-alignment: center;
+        text: root.item.customer;
+        color: #111827;
+        font-size: 14px;
+    }
+
+    Rectangle {
+        x: 440px;
+        y: (parent.height - 22px) / 2;
+        height: 22px;
+        width: status-txt.preferred-width + 20px;
+        border-radius: 11px;
+        background: root.item.status-bg;
+
+        status-txt := Text {
+            text: root.item.status-label;
+            color: root.item.status-fg;
+            font-size: 12px;
+            font-weight: 600;
+            horizontal-alignment: center;
+            vertical-alignment: center;
+        }
+    }
+
+    Rectangle {
+        x: 600px;
+        y: (parent.height - 6px) / 2;
+        width: 120px;
+        height: 6px;
+        border-radius: 3px;
+        background: #e5e7eb;
+
+        Rectangle {
+            x: 0px;
+            y: 0px;
+            width: 120px * root.item.progress;
+            height: 6px;
+            border-radius: 3px;
+            background: #4f46e5;
+        }
+    }
+
+    amount-txt := Text {
+        x: 968px - self.preferred-width;
+        y: 0px;
+        height: parent.height;
+        vertical-alignment: center;
+        text: root.item.amount;
+        color: #111827;
+        font-size: 14px;
+        font-weight: 600;
+    }
+}
+
+export component AppWindow inherits Window {
+    width: 1280px;
+    height: 800px;
+    no-frame: true;
+    background: #f3f4f6;
+
+    in property <string> window-title: "gui-bench";
+    title: root.window-title;
+
+    in-out property <bool> is-list-scenario: false;
+    in-out property <int> active-nav: 0;
+    in-out property <int> active-page: 0;
+    in-out property <string> search-text: "";
+    in-out property <bool> live-active: false;
+    in-out property <angle> spinner-angle: 0deg;
+    in-out property <bool> menu-open: false;
+    in-out property <int> selected-segment: 0;
+    in-out property <bool> compare-enabled: false;
+    in-out property <bool> sort-desc: false;
+
+    in-out property <bool> filter-paid: true;
+    in-out property <bool> filter-pending: true;
+    in-out property <bool> filter-shipped: true;
+    in-out property <bool> filter-refunded: true;
+
+    in property <[KpiItem]> kpis;
+    in property <[ChartBar]> chart-bars;
+    in property <[OrderItem]> visible-orders;
+    in property <[MessageItem]> messages;
+
+    property <length> messages-content-height: 200px;
+
+    callback nav-selected(int);
+    callback search-changed(string);
+    callback live-toggled(bool);
+    callback segment-selected(int);
+    callback filter-toggled();
+    callback compare-toggled(bool);
+    callback reset-clicked();
+    callback sort-clicked();
+
+    if root.is-list-scenario: Rectangle {
+        x: 0px;
+        y: 0px;
+        width: parent.width;
+        height: parent.height;
+        background: #ffffff;
+
+        Rectangle {
+            x: 0px;
+            y: 0px;
+            width: parent.width;
+            height: 44px;
+            background: #f9fafb;
+
+            Rectangle {
+                x: 0px;
+                y: 43px;
+                width: parent.width;
+                height: 1px;
+                background: #e5e7eb;
+            }
+
+            Text { x: 24px; height: 44px; vertical-alignment: center; text: "ORDER"; color: #6b7280; font-size: 12px; font-weight: 600; }
+            Text { x: 140px; height: 44px; vertical-alignment: center; text: "CUSTOMER"; color: #6b7280; font-size: 12px; font-weight: 600; }
+            Text { x: 440px; height: 44px; vertical-alignment: center; text: "STATUS"; color: #6b7280; font-size: 12px; font-weight: 600; }
+            Text { x: 600px; height: 44px; vertical-alignment: center; text: "PROGRESS"; color: #6b7280; font-size: 12px; font-weight: 600; }
+
+            Rectangle {
+                x: parent.width - 24px - 120px;
+                y: 0px;
+                width: 120px;
+                height: 44px;
+
+                list-amt-hdr := Text {
+                    x: parent.width - self.preferred-width;
+                    height: 44px;
+                    vertical-alignment: center;
+                    text: "AMOUNT";
+                    color: root.sort-desc ? #4f46e5 : #6b7280;
+                    font-size: 12px;
+                    font-weight: 600;
+                }
+
+                TouchArea {
+                    clicked => {
+                        root.sort-desc = !root.sort-desc;
+                        root.sort-clicked();
+                    }
+                }
+            }
+        }
+
+        ListView {
+            x: 0px;
+            y: 44px;
+            width: parent.width;
+            height: parent.height - 44px;
+
+            for row in root.visible-orders: OrderRow {
+                width: parent.width;
+                item: row;
+            }
+        }
+    }
+
+    if !root.is-list-scenario: Rectangle {
+        x: 0px;
+        y: 0px;
+        width: parent.width;
+        height: parent.height;
+
+        Rectangle {
+            x: 0px;
+            y: 0px;
+            width: 240px;
+            height: parent.height;
+            background: #111827;
+
+            Rectangle {
+                x: 20px;
+                y: 18px;
+                width: 28px;
+                height: 28px;
+                border-radius: 8px;
+                background: #6366f1;
+            }
+
+            Text {
+                x: 60px;
+                y: 0px;
+                height: 64px;
+                vertical-alignment: center;
+                text: "Acme Analytics";
+                color: #ffffff;
+                font-size: 16px;
+                font-weight: 700;
+            }
+
+            for nav[idx] in [
+                "Overview", "Orders", "Customers", "Products",
+                "Analytics", "Reports", "Messages", "Settings", "Help"
+            ]: Rectangle {
+                x: 12px;
+                y: 80px + idx * 44px;
+                width: 216px;
+                height: 40px;
+                border-radius: 8px;
+                background: idx == root.active-nav ? #1f2937 : (nav-ta.has-hover ? #374151 : transparent);
+
+                nav-ta := TouchArea {
+                    clicked => {
+                        root.active-nav = idx;
+                        root.nav-selected(idx);
+                    }
+                }
+
+                Rectangle {
+                    x: 16px;
+                    y: 12px;
+                    width: 16px;
+                    height: 16px;
+                    border-radius: 4px;
+                    background: idx == root.active-nav ? #818cf8 : #4b5563;
+                }
+
+                Text {
+                    x: 44px;
+                    y: 0px;
+                    height: 40px;
+                    vertical-alignment: center;
+                    text: nav;
+                    color: idx == root.active-nav ? #ffffff : #d1d5db;
+                    font-size: 14px;
+                }
+
+                if idx == 6: Rectangle {
+                    x: parent.width - 12px - self.width;
+                    y: 10px;
+                    height: 20px;
+                    width: badge-txt.preferred-width + 14px;
+                    border-radius: 10px;
+                    background: #ef4444;
+
+                    badge-txt := Text {
+                        text: "3";
+                        color: #ffffff;
+                        font-size: 12px;
+                        font-weight: 600;
+                        horizontal-alignment: center;
+                        vertical-alignment: center;
+                    }
+                }
+            }
+
+            Rectangle {
+                x: 0px;
+                y: 720px;
+                width: 240px;
+                height: 1px;
+                background: #1f2937;
+            }
+
+            Rectangle {
+                x: 20px;
+                y: 740px;
+                width: 32px;
+                height: 32px;
+                border-radius: 16px;
+                background: #f59e0b;
+
+                Text {
+                    text: "AL";
+                    color: #ffffff;
+                    font-size: 12px;
+                    font-weight: 600;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                }
+            }
+
+            Text {
+                x: 64px;
+                y: 738px;
+                text: "Ada Lovelace";
+                color: #ffffff;
+                font-size: 14px;
+            }
+
+            Text {
+                x: 64px;
+                y: 756px;
+                text: "Admin";
+                color: #9ca3af;
+                font-size: 12px;
+            }
+        }
+
+        Rectangle {
+            x: 240px;
+            y: 0px;
+            width: parent.width - 240px;
+            height: 64px;
+            background: #ffffff;
+
+            Rectangle {
+                x: 0px;
+                y: 63px;
+                width: parent.width;
+                height: 1px;
+                background: #e5e7eb;
+            }
+
+            Text {
+                x: 24px;
+                y: 0px;
+                height: 64px;
+                vertical-alignment: center;
+                text: "Overview";
+                color: #111827;
+                font-size: 20px;
+                font-weight: 700;
+            }
+
+            LineEdit {
+                x: 436px;
+                y: 14px;
+                width: 280px;
+                height: 36px;
+                placeholder-text: "Search customers";
+                text <=> root.search-text;
+                edited(val) => {
+                    root.search-changed(val);
+                }
+            }
+
+            SwitchToggle {
+                x: 736px;
+                y: 21px;
+                checked <=> root.live-active;
+                toggled => {
+                    root.live-toggled(self.checked);
+                }
+            }
+
+            if root.live-active: Rectangle {
+                x: 800px;
+                y: 20px;
+                width: 24px;
+                height: 24px;
+                border-radius: 6px;
+                background: #4f46e5;
+                transform-rotation: root.spinner-angle;
+                transform-origin: { x: 12px, y: 12px };
+            }
+
+            Rectangle {
+                x: 860px;
+                y: 14px;
+                width: 96px;
+                height: 36px;
+                border-radius: 8px;
+                background: #4f46e5;
+                drop-shadow-offset-x: 0px;
+                drop-shadow-offset-y: 1px;
+                drop-shadow-blur: 3px;
+                drop-shadow-color: #11182740;
+
+                Text {
+                    text: "Export";
+                    color: #ffffff;
+                    font-size: 14px;
+                    font-weight: 600;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                }
+
+                TouchArea {
+                    clicked => {
+                        root.menu-open = !root.menu-open;
+                    }
+                }
+            }
+
+            Rectangle {
+                x: 980px;
+                y: 14px;
+                width: 36px;
+                height: 36px;
+                border-radius: 18px;
+                background: #f59e0b;
+
+                Text {
+                    text: "AL";
+                    color: #ffffff;
+                    font-size: 13px;
+                    font-weight: 600;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                }
+            }
+        }
+
+        Flickable {
+            x: 240px;
+            y: 64px;
+            width: parent.width - 240px;
+            height: parent.height - 64px;
+            content-width: self.width;
+            content-height: root.active-page == 0 ? (24px + 112px + 16px + 320px + 16px + 44px + root.visible-orders.length * 52px + 24px) :
+                            root.active-page == 1 ? root.messages-content-height + 48px : 200px;
+
+            if root.active-page == 0: Rectangle {
+                x: 0px;
+                y: 0px;
+                width: parent.width;
+                height: parent.content-height;
+
+                for kpi[k] in root.kpis: Rectangle {
+                    x: 24px + k * 252px;
+                    y: 24px;
+                    width: 236px;
+                    height: 112px;
+                    border-radius: 12px;
+                    background: #ffffff;
+                    drop-shadow-offset-x: 0px;
+                    drop-shadow-offset-y: 4px;
+                    drop-shadow-blur: 12px;
+                    drop-shadow-color: #1118271a;
+
+                    Text {
+                        x: 20px;
+                        y: 18px;
+                        text: kpi.label;
+                        color: #6b7280;
+                        font-size: 13px;
+                    }
+
+                    Text {
+                        x: 20px;
+                        y: 40px;
+                        text: kpi.value;
+                        color: #111827;
+                        font-size: 24px;
+                        font-weight: 700;
+                    }
+
+                    Rectangle {
+                        x: 20px;
+                        y: 78px;
+                        height: 22px;
+                        width: delta-txt.preferred-width + 16px;
+                        border-radius: 11px;
+                        background: kpi.up ? #dcfce7 : #fee2e2;
+
+                        delta-txt := Text {
+                            text: kpi.delta;
+                            color: kpi.up ? #166534 : #991b1b;
+                            font-size: 12px;
+                            font-weight: 600;
+                            horizontal-alignment: center;
+                            vertical-alignment: center;
+                        }
+                    }
+
+                    for bh[bi] in [
+                        kpi.b0, kpi.b1, kpi.b2, kpi.b3, kpi.b4, kpi.b5,
+                        kpi.b6, kpi.b7, kpi.b8, kpi.b9, kpi.b10, kpi.b11
+                    ]: Rectangle {
+                        x: 111px + bi * 9px;
+                        y: 92px - bh;
+                        width: 6px;
+                        height: bh;
+                        border-radius: 2px;
+                        background: #c7d2fe;
+                    }
+                }
+
+                Rectangle {
+                    x: 24px;
+                    y: 152px;
+                    width: 640px;
+                    height: 320px;
+                    border-radius: 12px;
+                    background: #ffffff;
+                    drop-shadow-offset-x: 0px;
+                    drop-shadow-offset-y: 4px;
+                    drop-shadow-blur: 12px;
+                    drop-shadow-color: #1118271a;
+
+                    Text {
+                        x: 20px;
+                        y: 20px;
+                        text: "Revenue";
+                        color: #111827;
+                        font-size: 16px;
+                        font-weight: 600;
+                    }
+
+                    Rectangle {
+                        x: 424px;
+                        y: 16px;
+                        width: 196px;
+                        height: 32px;
+                        border-radius: 8px;
+                        background: #f3f4f6;
+
+                        for seg[si] in ["Day", "Week", "Month"]: Rectangle {
+                            x: 2px + si * 64px;
+                            y: 2px;
+                            width: 64px;
+                            height: 28px;
+                            border-radius: 6px;
+                            background: si == root.selected-segment ? #ffffff : transparent;
+                            drop-shadow-offset-x: 0px;
+                            drop-shadow-offset-y: 1px;
+                            drop-shadow-blur: si == root.selected-segment ? 3px : 0px;
+                            drop-shadow-color: si == root.selected-segment ? #11182740 : transparent;
+
+                            Text {
+                                text: seg;
+                                color: si == root.selected-segment ? #111827 : #6b7280;
+                                font-size: 13px;
+                                font-weight: 600;
+                                horizontal-alignment: center;
+                                vertical-alignment: center;
+                            }
+
+                            TouchArea {
+                                clicked => {
+                                    root.selected-segment = si;
+                                    root.segment-selected(si);
+                                }
+                            }
+                        }
+                    }
+
+                    for gy in [84px, 138px, 192px, 246px]: Rectangle {
+                        x: 20px;
+                        y: gy;
+                        width: 600px;
+                        height: 1px;
+                        background: #eef0f3;
+                    }
+
+                    for bar[i] in root.chart-bars: Rectangle {
+                        x: 20px + i * 25px;
+                        y: 72px;
+                        width: 25px;
+                        height: 228px;
+
+                        if !root.compare-enabled: Rectangle {
+                            x: 4px;
+                            y: 228px - bar.height;
+                            width: 17px;
+                            height: bar.height;
+                            border-radius: 4px;
+                            background: #6366f1;
+                        }
+
+                        if root.compare-enabled: Rectangle {
+                            x: 3px;
+                            y: 228px - bar.prev-height;
+                            width: 8px;
+                            height: bar.prev-height;
+                            border-radius: 3px;
+                            background: #c7d2fe;
+                        }
+
+                        if root.compare-enabled: Rectangle {
+                            x: 13px;
+                            y: 228px - bar.height;
+                            width: 8px;
+                            height: bar.height;
+                            border-radius: 3px;
+                            background: #6366f1;
+                        }
+                    }
+                }
+
+                Rectangle {
+                    x: 680px;
+                    y: 152px;
+                    width: 336px;
+                    height: 320px;
+                    border-radius: 12px;
+                    background: #ffffff;
+                    drop-shadow-offset-x: 0px;
+                    drop-shadow-offset-y: 4px;
+                    drop-shadow-blur: 12px;
+                    drop-shadow-color: #1118271a;
+
+                    Text {
+                        x: 20px;
+                        y: 20px;
+                        text: "Filters";
+                        color: #111827;
+                        font-size: 16px;
+                        font-weight: 600;
+                    }
+
+                    for st[k] in ["Paid", "Pending", "Shipped", "Refunded"]: Rectangle {
+                        x: 20px;
+                        y: 56px + k * 32px;
+                        width: 296px;
+                        height: 32px;
+
+                        Rectangle {
+                            x: 0px;
+                            y: 7px;
+                            width: 18px;
+                            height: 18px;
+                            border-radius: 4px;
+                            border-width: 1px;
+                            border-color: (k == 0 ? root.filter-paid : k == 1 ? root.filter-pending : k == 2 ? root.filter-shipped : root.filter-refunded) ? #4f46e5 : #d1d5db;
+                            background: (k == 0 ? root.filter-paid : k == 1 ? root.filter-pending : k == 2 ? root.filter-shipped : root.filter-refunded) ? #4f46e5 : #ffffff;
+
+                            if (k == 0 ? root.filter-paid : k == 1 ? root.filter-pending : k == 2 ? root.filter-shipped : root.filter-refunded): Rectangle {
+                                x: 5px;
+                                y: 5px;
+                                width: 8px;
+                                height: 8px;
+                                border-radius: 2px;
+                                background: #ffffff;
+                            }
+                        }
+
+                        Text {
+                            x: 28px;
+                            y: 0px;
+                            height: 32px;
+                            vertical-alignment: center;
+                            text: st;
+                            color: #111827;
+                            font-size: 14px;
+                        }
+
+                        TouchArea {
+                            clicked => {
+                                if (k == 0) { root.filter-paid = !root.filter-paid; }
+                                if (k == 1) { root.filter-pending = !root.filter-pending; }
+                                if (k == 2) { root.filter-shipped = !root.filter-shipped; }
+                                if (k == 3) { root.filter-refunded = !root.filter-refunded; }
+                                root.filter-toggled();
+                            }
+                        }
+                    }
+
+                    Text {
+                        x: 20px;
+                        y: 196px;
+                        height: 28px;
+                        vertical-alignment: center;
+                        text: "Compare to previous period";
+                        color: #111827;
+                        font-size: 14px;
+                    }
+
+                    SwitchToggle {
+                        x: 276px;
+                        y: 199px;
+                        checked <=> root.compare-enabled;
+                        toggled => {
+                            root.compare-toggled(self.checked);
+                        }
+                    }
+
+                    Rectangle {
+                        x: 104px;
+                        y: 264px;
+                        width: 100px;
+                        height: 36px;
+                        border-radius: 8px;
+                        border-width: 1px;
+                        border-color: #d1d5db;
+                        background: #ffffff;
+
+                        Text {
+                            text: "Reset";
+                            color: #111827;
+                            font-size: 14px;
+                            font-weight: 600;
+                            horizontal-alignment: center;
+                            vertical-alignment: center;
+                        }
+
+                        TouchArea {
+                            clicked => {
+                                root.filter-paid = true;
+                                root.filter-pending = true;
+                                root.filter-shipped = true;
+                                root.filter-refunded = true;
+                                root.compare-enabled = false;
+                                root.selected-segment = 0;
+                                root.search-text = "";
+                                root.reset-clicked();
+                            }
+                        }
+                    }
+
+                    Rectangle {
+                        x: 216px;
+                        y: 264px;
+                        width: 100px;
+                        height: 36px;
+                        border-radius: 8px;
+                        background: #4f46e5;
+                        drop-shadow-offset-x: 0px;
+                        drop-shadow-offset-y: 1px;
+                        drop-shadow-blur: 3px;
+                        drop-shadow-color: #11182740;
+
+                        Text {
+                            text: "Apply";
+                            color: #ffffff;
+                            font-size: 14px;
+                            font-weight: 600;
+                            horizontal-alignment: center;
+                            vertical-alignment: center;
+                        }
+
+                        TouchArea {}
+                    }
+                }
+
+                // Orders Card (no clip or drop-shadow so >16384px height does not fail offscreen FBO allocation)
+                Rectangle {
+                    x: 24px;
+                    y: 488px;
+                    width: 992px;
+                    height: 44px + root.visible-orders.length * 52px;
+                    border-radius: 12px;
+                    background: #ffffff;
+
+                    Rectangle {
+                        x: 0px;
+                        y: 0px;
+                        width: 992px;
+                        height: 44px;
+                        border-radius: 12px;
+                        background: #f9fafb;
+
+                        Rectangle {
+                            x: 0px;
+                            y: 32px;
+                            width: 992px;
+                            height: 12px;
+                            background: #f9fafb;
+                        }
+
+                        Rectangle {
+                            x: 0px;
+                            y: 43px;
+                            width: 992px;
+                            height: 1px;
+                            background: #e5e7eb;
+                        }
+
+                        Text { x: 24px; height: 44px; vertical-alignment: center; text: "ORDER"; color: #6b7280; font-size: 12px; font-weight: 600; }
+                        Text { x: 140px; height: 44px; vertical-alignment: center; text: "CUSTOMER"; color: #6b7280; font-size: 12px; font-weight: 600; }
+                        Text { x: 440px; height: 44px; vertical-alignment: center; text: "STATUS"; color: #6b7280; font-size: 12px; font-weight: 600; }
+                        Text { x: 600px; height: 44px; vertical-alignment: center; text: "PROGRESS"; color: #6b7280; font-size: 12px; font-weight: 600; }
+
+                        Rectangle {
+                            x: 848px;
+                            y: 0px;
+                            width: 120px;
+                            height: 44px;
+
+                            amt-hdr := Text {
+                                x: parent.width - self.preferred-width;
+                                height: 44px;
+                                vertical-alignment: center;
+                                text: "AMOUNT";
+                                color: root.sort-desc ? #4f46e5 : #6b7280;
+                                font-size: 12px;
+                                font-weight: 600;
+                            }
+
+                            TouchArea {
+                                clicked => {
+                                    root.sort-desc = !root.sort-desc;
+                                    root.sort-clicked();
+                                }
+                            }
+                        }
+                    }
+
+                    for row[r] in root.visible-orders: OrderRow {
+                        x: 0px;
+                        y: 44px + r * 52px;
+                        width: 992px;
+                        item: row;
+                    }
+                }
+            }
+
+            if root.active-page == 1: VerticalLayout {
+                x: 24px;
+                y: 24px;
+                width: 992px;
+                spacing: 12px;
+
+                init => {
+                    root.messages-content-height = self.preferred-height;
+                }
+                changed preferred-height => {
+                    root.messages-content-height = self.preferred-height;
+                }
+
+                for msg in root.messages: Rectangle {
+                    width: 992px;
+                    height: max(68px, 16px + 20px + 4px + body-txt.preferred-height + 16px);
+                    border-radius: 12px;
+                    background: #ffffff;
+                    drop-shadow-offset-x: 0px;
+                    drop-shadow-offset-y: 4px;
+                    drop-shadow-blur: 12px;
+                    drop-shadow-color: #1118271a;
+
+                    Rectangle {
+                        x: 20px;
+                        y: 16px;
+                        width: 36px;
+                        height: 36px;
+                        border-radius: 18px;
+                        background: msg.avatar-color;
+
+                        Text {
+                            text: msg.initials;
+                            color: #ffffff;
+                            font-size: 13px;
+                            font-weight: 600;
+                            horizontal-alignment: center;
+                            vertical-alignment: center;
+                        }
+                    }
+
+                    author-txt := Text {
+                        x: 68px;
+                        y: 16px;
+                        height: 20px;
+                        vertical-alignment: center;
+                        text: msg.author;
+                        color: #111827;
+                        font-size: 14px;
+                        font-weight: 600;
+                    }
+
+                    Text {
+                        x: 68px + author-txt.preferred-width + 8px;
+                        y: 16px;
+                        height: 20px;
+                        vertical-alignment: center;
+                        text: msg.time;
+                        color: #6b7280;
+                        font-size: 13px;
+                    }
+
+                    body-txt := Text {
+                        x: 68px;
+                        y: 40px;
+                        width: 992px - 68px - 20px;
+                        text: msg.body;
+                        color: #111827;
+                        font-size: 14px;
+                        wrap: word-wrap;
+                    }
+                }
+            }
+
+            if root.active-page == 2: Text {
+                x: 0px;
+                y: 72px;
+                width: parent.width;
+                horizontal-alignment: center;
+                text: "Nothing here yet";
+                color: #6b7280;
+                font-size: 14px;
+            }
+        }
+
+        if root.menu-open: Rectangle {
+            x: 1100px;
+            y: 54px;
+            width: 160px;
+            height: 8px + 3 * 36px;
+            border-radius: 8px;
+            border-width: 1px;
+            border-color: #e5e7eb;
+            background: #ffffff;
+            drop-shadow-offset-x: 0px;
+            drop-shadow-offset-y: 4px;
+            drop-shadow-blur: 12px;
+            drop-shadow-color: #1118271a;
+
+            for item-label[mi] in ["Export CSV", "Export PDF", "Print"]: Rectangle {
+                x: 4px;
+                y: 4px + mi * 36px;
+                width: 152px;
+                height: 36px;
+                border-radius: 6px;
+                background: menu-ta.has-hover ? #f3f4f6 : transparent;
+
+                Text {
+                    x: 12px;
+                    height: 36px;
+                    vertical-alignment: center;
+                    text: item-label;
+                    color: #111827;
+                    font-size: 14px;
+                }
+
+                menu-ta := TouchArea {
+                    clicked => {
+                        root.menu-open = false;
+                    }
+                }
+            }
+        }
+    }
+}

@@ -2,7 +2,7 @@
 default: build run plots
 
 # The framework apps under `apps/`.
-apps := "zgui gpui-kit gpui-kit-fast freya vizia floem iced egui dioxus lorelei tauri"
+apps := "zgui gpui-kit gpui-kit-fast freya vizia floem iced egui dioxus slint lorelei tauri"
 
 # Memory limits: the runner and the apps it launches, and one app build. Each runs in its own
 # systemd scope without swap, so a runaway process is killed there instead of stalling the host.
@@ -23,11 +23,12 @@ build-app name:
     cd apps/{{name}} && {{limit}}{{build_mem}} cargo build --release
 
 # Build the editions that are feature builds of an app: GPUI and iced with their opt-in caching,
-# and Dioxus Native with the Skia renderer.
+# and Dioxus Native and Slint with the Skia renderer.
 build-editions:
     cd apps/gpui-kit && {{limit}}{{build_mem}} cargo build --release --features tuned --target-dir target/tuned
     cd apps/iced && {{limit}}{{build_mem}} cargo build --release --features tuned --target-dir target/tuned
     cd apps/dioxus && {{limit}}{{build_mem}} cargo build --release --no-default-features --features skia --target-dir target/skia
+    cd apps/slint && {{limit}}{{build_mem}} cargo build --release --no-default-features --features skia --target-dir target/skia
 
 # The settings of the size builds: optimize for size, link-time optimization over the whole
 # program in one unit, abort on panic, no debug information and no symbols. The standard library
@@ -42,6 +43,7 @@ build-min:
     just build-min-app gpui-kit min-tuned "--features tuned"
     just build-min-app iced min-tuned "--features tuned"
     just build-min-app dioxus min-skia "--no-default-features --features skia"
+    just build-min-app slint min-skia "--no-default-features --features skia"
 
 # Build one app for the smallest binary into `target/<dir>/<app>-bench`.
 build-min-app name dir="min" features="":
