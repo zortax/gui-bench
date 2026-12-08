@@ -61,11 +61,11 @@ impl Component for Filters {
             )
             .theme_layout(button_layout(spec::BUTTON_WIDTH))
             .on_press(move |_| {
-                shown.set([true; 4]);
-                compare.set(false);
-                series.set(0);
-                search.set(String::new());
-                sorted.set(false);
+                shown.set_if_modified([true; 4]);
+                compare.set_if_modified(false);
+                series.set_if_modified(0);
+                search.set_if_modified(String::new());
+                sorted.set_if_modified(false);
             })
             .child(text(
                 spec::RESET_LABEL,

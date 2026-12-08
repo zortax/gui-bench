@@ -1166,9 +1166,9 @@ dependencies = [
 
 [[package]]
 name = "freya"
-version = "0.6.0-alpha.2"
+version = "0.6.0-alpha.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e14e35ed04e20409632a8c5f445371092e11bd0f4275e93e5fcead37be30e601"
+checksum = "3af97cce9c014bcdd1436302ff40fafaff8c8f1fcef684007dcf7d1a2f262242"
 dependencies = [
  "cfg-if",
  "freya-android",
@@ -1185,9 +1185,9 @@ dependencies = [
 
 [[package]]
 name = "freya-android"
-version = "0.6.0-alpha.2"
+version = "0.6.0-alpha.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6b1ad60a64524f542eac73be490a46f2e6ac899e4d16b30b81fbed40e787d25d"
+checksum = "785807ff09000a9875ec5a3fba3c7cfccd6a1e83897a20f8afb444904b4e517a"
 dependencies = [
  "freya-components",
  "freya-core",
@@ -1200,9 +1200,9 @@ dependencies = [
 
 [[package]]
 name = "freya-animation"
-version = "0.6.0-alpha.2"
+version = "0.6.0-alpha.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4bbd6c60109b78465e2bd7af309efe0dfe4f193afbe4e7cebfab8b1abc652c99"
+checksum = "2cb307a1868181a35c9ada634b3636327e0e8d669fba8c09dd306258814a25e1"
 dependencies = [
  "easer",
  "freya-core",
@@ -1217,9 +1217,9 @@ dependencies = [
 
 [[package]]
 name = "freya-clipboard"
-version = "0.6.0-alpha.2"
+version = "0.6.0-alpha.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d64ac57442a504e149369ec9db32022ae6031914611970a29b10549670cb00f8"
+checksum = "83296fa8c37d5fd50d5791d877bf578d5a8e58c7f2cd2a10f73286b975020ac9"
 dependencies = [
  "freya-core",
  "futures-util",
@@ -1229,9 +1229,9 @@ dependencies = [
 
 [[package]]
 name = "freya-components"
-version = "0.6.0-alpha.2"
+version = "0.6.0-alpha.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2a4d70b7eb68faa12022de5e80aee1cedef971e30d9cd72c927607a6c820200b"
+checksum = "4631e5af3850825e61bf10e90d534839cb18ae76e7f0b5cc5bf0295392bef566"
 dependencies = [
  "accesskit",
  "anyhow",
@@ -1252,9 +1252,9 @@ dependencies = [
 
 [[package]]
 name = "freya-core"
-version = "0.6.0-alpha.2"
+version = "0.6.0-alpha.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2c482fa4f2d7f985e28caa5fd6e932da9afee1d0ae67318cb93ee3c52589b7b0"
+checksum = "f38fad4b199e2be51051fa0ab2123c63f37f5797519ab0f5a571484f322851a5"
 dependencies = [
  "accesskit",
  "async-io",
@@ -1285,9 +1285,9 @@ dependencies = [
 
 [[package]]
 name = "freya-edit"
-version = "0.6.0-alpha.2"
+version = "0.6.0-alpha.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "aa5618fcf16a464346935a91da274a02e7da58761aa7e91bc93fc1ad412d146d"
+checksum = "4dd0c6fc9d7da6296d3e38d55357b0dc991cdb56d29745a6c7b5fc668a23e3c4"
 dependencies = [
  "bitflags 2.13.2",
  "freya-clipboard",
@@ -1300,18 +1300,18 @@ dependencies = [
 
 [[package]]
 name = "freya-engine"
-version = "0.6.0-alpha.2"
+version = "0.6.0-alpha.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "081f4a2cd1d10b0d521fa3e5363a6c1e06c1928a2d38b0bf08f57fd5f16291dc"
+checksum = "5636b60fba18ae84fc16bf3d5f7a25616097b7e61e7019d91aeded383daa576e"
 dependencies = [
  "freya-skia-safe",
 ]
 
 [[package]]
 name = "freya-metrics-plugin"
-version = "0.6.0-alpha.2"
+version = "0.6.0-alpha.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3b9ef43c8ea781a6eff57dba49492a4170d020c2731e68eea4f217c72f5a6bfb"
+checksum = "c0b49e97efdbbebbce4568d455b26564d9bc409bbbcddb9291739e0a5beeb1be"
 dependencies = [
  "freya-core",
  "freya-engine",
@@ -1321,9 +1321,9 @@ dependencies = [
 
 [[package]]
 name = "freya-sdk"
-version = "0.6.0-alpha.2"
+version = "0.6.0-alpha.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f29e9aa677791d6efd8e60cc0ba90c35f0f9c3fbb2b0fb65f2d2883fd2147900"
+checksum = "7711ba2166d7851bd8953f32ed3a58d5bbe50e27f80a6570e74e97894b459ce2"
 dependencies = [
  "freya-core",
 ]
@@ -1371,9 +1371,9 @@ dependencies = [
 
 [[package]]
 name = "freya-winit"
-version = "0.6.0-alpha.2"
+version = "0.6.0-alpha.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e9b23ee5556acdfcaa562ed747cc3afa005b1aff599ae2f8baf983dab6b9a089"
+checksum = "e1acb569d87a6c4d560f87825d28b55d3ac5d10e40f2351d879a9df657add2d9"
 dependencies = [
  "accesskit",
  "accesskit_xplat",
@@ -2809,9 +2809,9 @@ checksum = "35fb2e5f958ec131621fdd531e9fc186ed768cbe395337403ae56c17a74c68ec"
 
 [[package]]
 name = "pathgraph"
-version = "0.6.0-alpha.2"
+version = "0.6.0-alpha.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4ee17c099451ef22bce7abc4d56f2185ce125fb7827c635fdae7197424125f32"
+checksum = "aacebd67c1069bdc5ae4058ff795fbcf9da7af473edaffb85796146069d1984e"
 
 [[package]]
 name = "percent-encoding"
@@ -3052,9 +3052,9 @@ checksum = "f8dcc9c7d52a811697d2151c701e0d08956f92b0e24136cf4cf27b57a6a0d9bf"
 
 [[package]]
 name = "ragnarok"
-version = "0.6.0-alpha.2"
+version = "0.6.0-alpha.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "aa3de8526801a75c932248f39bece764c5fc906160dba3dad8e0096a6b6c9d56"
+checksum = "a33b438176d0625c0ae4897d2eee4b4866c5661d0ffc17815151fe09710dcf8e"
 dependencies = [
  "euclid",
  "hashbrown 0.16.1",
@@ -3705,9 +3705,9 @@ dependencies = [
 
 [[package]]
 name = "tiny-cache"
-version = "0.6.0-alpha.2"
+version = "0.6.0-alpha.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9fa3c51891e5d9124ce58e786b208928480941e25d53bd40088217d95e10c54c"
+checksum = "f9291141b22e3f63a11a12fe1d5ae30b3eb3f5353a726749261c44e04a7cef0c"
 dependencies = [
  "rustc-hash",
  "smallvec",
@@ -3715,9 +3715,9 @@ dependencies = [
 
 [[package]]
 name = "tiny-diff"
-version = "0.6.0-alpha.2"
+version = "0.6.0-alpha.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "496e17895ef149d77285c00069491a10bb6bf04f3da0af4671100d7313aa72ba"
+checksum = "bbbc7340ce93e909090a4ecf7c8587ee1936796f4ff7bb30ddfb82306b9fd698"
 dependencies = [
  "hashbrown 0.16.1",
  "rustc-hash",
@@ -3725,9 +3725,9 @@ dependencies = [
 
 [[package]]
 name = "tiny-notify"
-version = "0.6.0-alpha.2"
+version = "0.6.0-alpha.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bab9432ac3590c9d197c47629349194bed3e9158cea835ff4b0e10ff479103c2"
+checksum = "55a4103e364ccf3a78bef58ca2bc8b60c55608ff750078f09f990c14af30584e"
 
 [[package]]
 name = "tiny-skia"
@@ -3839,9 +3839,9 @@ checksum = "009dbb7700f11c55ef83aebbe4c0e9cf1f1ac0844bd8d6f00dc38f302026e13a"
 
 [[package]]
 name = "torin"
-version = "0.6.0-alpha.2"
+version = "0.6.0-alpha.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "281dd46eae20d54ef3b85802f907a9a54f7c7988e9ef3c7a74372a5ee9686d7c"
+checksum = "4c652eb907941e4748ec3a7110f56a8bbc3fff876bb97901cc225d1d47e264a4"
 dependencies = [
  "euclid",
  "hashbrown 0.16.1",

@@ -74,7 +74,7 @@ fn segments(mut selected: State<usize>) -> Rect {
             .key(i)
             .theme(theme.clone())
             .selected(i == current)
-            .on_press(move |_| selected.set(i))
+            .on_press(move |_| selected.set_if_modified(i))
             .child(text(*name, 13.0, FontWeight::SEMI_BOLD, fill))
     });
 

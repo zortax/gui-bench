@@ -97,7 +97,7 @@ fn nav_item(i: usize, name: &'static str, active: bool, mut current: State<usize
 
     SideBarItem::new()
         .theme(theme)
-        .on_press(move |_| current.set(i))
+        .on_press(move |_| current.set_if_modified(i))
         .child(
             rect()
                 .horizontal()

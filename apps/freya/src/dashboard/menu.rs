@@ -33,7 +33,7 @@ impl Component for ExportMenu {
                                 .border_fill(color(spec::RULE))
                                 .corner_radius(8.0),
                         )
-                        .on_close(move |_| open.set(false))
+                        .on_close(move |_| open.set_if_modified(false))
                         .children(spec::MENU_ITEMS.map(|name| item(name).into_element())),
                 )
         }))
