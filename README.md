@@ -60,7 +60,7 @@ To keep a run short:
 |---|---|---|
 | zgui | zgui, branch `main` | wgpu |
 | gpui-kit | gpui-kit 0.11.0 (GPUI, gpui-component) | wgpu |
-| freya | freya 0.6.0-alpha.2 | Skia, Vulkan |
+| freya | freya 0.6.0-alpha.4 | Skia, Vulkan |
 | vizia | vizia 0.4.0 | Skia, OpenGL |
 | floem | floem at `1351ffb` | vger, wgpu |
 | iced | iced 0.14.0 | wgpu |
