@@ -78,6 +78,7 @@ Flagged parts carry their name in `run.json`.
 | tauri | switch, menu | – | Written as on the web: a `button role=switch`, and a conditionally rendered absolute box for the menu. |
 | tauri | window | – | No decorations, so the page starts at the top of the window. |
 | tauri | renderer | `renderer` | The app sets `WEBKIT_DISABLE_DMABUF_RENDERER=1` unless the environment sets it. With the DMA-BUF renderer, WebKitGTK on Wayland with the NVIDIA driver presents 60 frames per second on a 144 Hz output; turning it off there is common practice for Tauri apps. This host is that worst case for Tauri: other platforms need no such switch. |
+| tessera | – | – | None. |
 | zgui | – | – | None. |
 
 ## Known defects that the apps do not work around
